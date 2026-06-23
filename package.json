@@ -1,0 +1,16 @@
+{
+  "name": "swiss-ui-progress-bar",
+  "type": "module",
+  "scripts": {
+    "dev": "NODE_OPTIONS=--openssl-legacy-provider vite",
+    "build": "NODE_OPTIONS=--openssl-legacy-provider tsc && NODE_OPTIONS=--openssl-legacy-provider vite build",
+    "serve": "vite preview",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.16"
+  }
+}

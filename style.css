@@ -16,7 +16,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: red;
+    --bg: #000000;
     --fg: #ffffff;
     --muted: #8e8e93;
     --border: #38383a;
@@ -105,6 +105,9 @@ body {
   .search-screen {
     display: flex !important;
     border-right: 1px solid var(--border);
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow: hidden;
   }
 
   .player-screen {
@@ -112,7 +115,8 @@ body {
     position: static !important;
     transform: none !important;
     width: auto !important;
-    height: auto !important;
+    height: 100% !important;
+    min-height: 0 !important;
     opacity: 1 !important;
     visibility: visible !important;
     overflow-y: auto;
@@ -128,7 +132,8 @@ body {
   .search-screen {
     height: 100%;
     display: flex;
-    overflow-y: auto;
+    min-height: 0;
+    overflow: hidden;
   }
 
   .search-screen.hidden-metro {
@@ -151,8 +156,12 @@ body {
 
 /* --- Shared Components --- */
 .search-screen {
+  display: flex;
   flex-direction: column;
-  padding: var(--spacing-md, 16px) 0;
+  height: 100%;
+  min-height: 0;
+  padding: var(--spacing-md, 16px) 0 0 0;
+  overflow: hidden;
 }
 
 .search-box {
@@ -210,6 +219,33 @@ input:-webkit-autofill:active {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: var(--spacing-xl, 32px);
+}
+
+/* Minimalist Swiss Scrollbars */
+.track-list::-webkit-scrollbar,
+.player-screen::-webkit-scrollbar {
+  width: 6px;
+}
+
+.track-list::-webkit-scrollbar-track,
+.player-screen::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.track-list::-webkit-scrollbar-thumb,
+.player-screen::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 0;
+}
+
+.track-list::-webkit-scrollbar-thumb:hover,
+.player-screen::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
 }
 
 .track-item {

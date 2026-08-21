@@ -1,4 +1,4 @@
-import { createDecipheriv } from 'node:crypto';
+import { decryptMediaUrl } from './des';
 
 // --- Interfaces ---
 
@@ -34,22 +34,6 @@ interface SaavnAllSearch {
 }
 
 // --- Helper Functions ---
-
-const decryptMediaUrl = (encryptedMediaUrl: string): string => {
-  if (!encryptedMediaUrl) return "";
-  const algorithm = 'des-ecb';
-  const key = Buffer.from('38346591', 'utf8');
-  try {
-    const decipher = createDecipheriv(algorithm, key, null);
-    let decrypted = decipher.update(encryptedMediaUrl, 'base64', 'utf8');
-    decrypted += decipher.final('utf8');
-    const finalUrl = decrypted.trim().replace('http:', 'https:');
-    return finalUrl.replace(/(_\d+)?\.mp4$/, '_320.mp4');
-  } catch (error) {
-    console.error('Decryption error:', error);
-    return "";
-  }
-};
 
 const renderSongs = (songs: SaavnSong[]): string => {
   return songs.map(song => {

@@ -1,0 +1,124 @@
+{
+  "endpoint": "https://www.jiosaavn.com/api.php?_format=json&_marker=0&api_version=4&ctx=web6dot0&__call=search.getResults&q=arijit+singh&n=5",
+  "query": "arijit singh",
+  "total": 4598,
+  "start": 1,
+  "results": [
+    {
+      "id": "YiVML4Zo",
+      "title": "Gehra Hua (From &quot;Dhurandhar&quot;)",
+      "subtitle": "Shashwat Sachdev, Arijit Singh, Irshad Kamil, Armaan Khan - Gehra Hua (From &quot;Dhurandhar&quot;)",
+      "header_desc": "",
+      "type": "song",
+      "perma_url": "https://www.jiosaavn.com/song/gehra-hua-from-dhurandhar/KQE9fDgEbVw",
+      "image": "https://c.saavncdn.com/450/Gehra-Hua-From-Dhurandhar-Hindi-2025-20251205154217-150x150.jpg",
+      "language": "hindi",
+      "year": "2025",
+      "play_count": "55477182",
+      "explicit_content": "0",
+      "list_count": "0",
+      "list_type": "",
+      "list": "",
+      "more_info": {
+        "music": "Shashwat Sachdev",
+        "album_id": "70160165",
+        "album": "Gehra Hua (From &quot;Dhurandhar&quot;)",
+        "label": "SaReGaMA India Ltd",
+        "label_id": null,
+        "origin": "search",
+        "is_dolby_content": false,
+        "320kbps": "true",
+        "encrypted_media_url": "ID2ieOjCrwfgWvL5sXl4B1ImC5QfbsDySan+n+AW12BvOaQj7cuGfg8Ed085rYUtqDj8DQY3nIMQdr42ScGdtRw7tS9a8Gtq",
+        "encrypted_cache_url": "",
+        "encrypted_drm_cache_url": "",
+        "encrypted_drm_media_url": "ID2ieOjCrwdjlkMElYlzWCptgNdUpWD8q3hdQxA+liNogLI9x2DIUyci6zQfa2b8LcsNK3ZXbfvILJnngrYqr492mytrdt3FDnQW0nglPS4=",
+        "album_url": "https://www.jiosaavn.com/album/gehra-hua-from-dhurandhar/UVZblPajPVA_",
+        "duration": "362",
+        "rights": {
+          "code": "1",
+          "cacheable": "true",
+          "delete_cached_object": "false",
+          "reason": "Pro Only"
+        },
+        "cache_state": "false",
+        "has_lyrics": "true",
+        "lyrics_snippet": " तू अगर मेरी, ये हवाएँ तेरी",
+        "has_trivia": "false",
+        "trivia": [],
+        "starred": "false",
+        "copyright_text": "℗ 2025 Saregama India Ltd",
+        "artistMap": {
+          "primary_artists": [
+            {
+              "id": "2880232",
+              "name": "Shashwat Sachdev",
+              "role": "primary_artists",
+              "image": "https://c.saavncdn.com/artists/Shashwat_Sachdev_000_20221011114409_150x150.jpg",
+              "type": "artist",
+              "perma_url": "https://www.jiosaavn.com/artist/shashwat-sachdev-songs/uw2,xHu36Uo_"
+            },
+            {
+              "id": "459320",
+              "name": "Arijit Singh",
+              "role": "primary_artists",
+              "image": "https://c.saavncdn.com/artists/Arijit_Singh_004_20241118063717_150x150.jpg",
+              "type": "artist",
+              "perma_url": "https://www.jiosaavn.com/artist/arijit-singh-songs/LlRWpHzy3Hk_"
+            },
+            {
+              "id": "456259",
+              "name": "Irshad Kamil",
+              "role": "primary_artists",
+              "image": "https://c.saavncdn.com/artists/Irshad_Kamil_002_20260106115201_150x150.jpg",
+              "type": "artist",
+              "perma_url": "https://www.jiosaavn.com/artist/irshad-kamil-songs/vgKnepfCTXw_"
+            },
+            {
+              "id": "3345409",
+              "name": "Armaan Khan",
+              "role": "primary_artists",
+              "image": "https://c.saavncdn.com/742/Jaaneja-English-2019-20190926043552-150x150.jpg",
+              "type": "artist",
+              "perma_url": "https://www.jiosaavn.com/artist/armaan-khan-songs/Jd06rWjdZRE_"
+            }
+          ],
+          "featured_artists": [],
+          "artists": [
+            {
+              "id": "2880232",
+              "name": "Shashwat Sachdev",
+              "role": "music",
+              "image": "https://c.saavncdn.com/artists/Shashwat_Sachdev_000_20221011114409_150x150.jpg",
+              "type": "artist",
+              "perma_url": "https://www.jiosaavn.com/artist/shashwat-sachdev-songs/uw2,xHu36Uo_"
+            },
+            {
+              "id": "459320",
+              "name": "Arijit Singh",
+              "role": "singer",
+              "image": "https://c.saavncdn.com/artists/Arijit_Singh_004_20241118063717_150x150.jpg",
+              "type": "artist",
+              "perma_url": "https://www.jiosaavn.com/artist/arijit-singh-songs/LlRWpHzy3Hk_"
+            },
+            {
+              "id": "3345409",
+              "name": "Armaan Khan",
+              "role": "singer",
+              "image": "https://c.saavncdn.com/742/Jaaneja-English-2019-20190926043552-150x150.jpg",
+              "type": "artist",
+              "perma_url": "https://www.jiosaavn.com/artist/armaan-khan-songs/Jd06rWjdZRE_"
+            },
+            {
+              "id": "456259",
+              "name": "Irshad Kamil",
+              "role": "lyricist",
+              "image": "https://c.saavncdn.com/artists/Irshad_Kamil_002_20260106115201_150x150.jpg",
+              "type": "artist",
+              "perma_url": "https://www.jiosaavn.com/artist/irshad-kamil-songs/vgKnepfCTXw_"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

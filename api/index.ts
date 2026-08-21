@@ -234,7 +234,7 @@ const renderSongs = (songs: SaavnSong[]): string => {
     const title = (song.title || '').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
     const artist = song.more_info?.artistMap?.primary_artists?.map(a => a.name).join(', ') || 'Unknown Artist';
     const duration = song.more_info?.duration ? Number(song.more_info.duration) : 0;
-    const image = song.image ? song.image.replace('150x150', '500x500') : '';
+    const image = song.image ? song.image.replace('150x150', '500x500') : '/placeholder.svg';
 
     return `
       <div class="track-item" 

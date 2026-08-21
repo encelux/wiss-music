@@ -68,7 +68,10 @@ const formatTime = (seconds: number) => {
 
 const updateUIForTrack = (track: Track) => {
   console.log('Updating UI for track:', track.title);
-  playerImage.src = track.image;
+  playerImage.src = track.image || '/placeholder.svg';
+  playerImage.onerror = () => {
+    playerImage.src = '/placeholder.svg';
+  };
   playerImage.alt = track.title;
   playerTitle.textContent = track.title;
   playerArtist.textContent = track.artist;

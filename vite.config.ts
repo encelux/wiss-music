@@ -1,42 +1,35 @@
+import solid from '@solidjs/vite-plugin';
 import { defineConfig } from 'vite';
-import handler from './api/index';
+import handler from './api/index.ts';
 
 export default defineConfig({
   plugins: [
+    solid(),
     {
       name: 'api-middleware',
       configureServer(server) {
         server.middlewares.use(async (req, res, next) => {
-          if (req.url && (req.url.startsWith('/api') || req.url.startsWith('/api/'))) {
+          if (req.url && (req.url === '/api' || req.url.startsWith('/api?') || req.url.startsWith('/api/'))) {
             try {
-              // Construct a full URL for the Web Request object
               const protocol = req.headers['x-forwarded-proto'] || 'http';
               const host = req.headers.host || 'localhost';
               const fullUrl = new URL(req.url, `${protocol}://${host}`);
-              
-              // Create a Web standard Request from Node's req
               const webReq = new Request(fullUrl.toString(), {
                 method: req.method,
                 headers: req.headers as HeadersInit,
               });
 
-              // Call the existing API handler
               const webRes = await handler(webReq);
-
-              // Copy headers back to Node's res
-              webRes.headers.forEach((value, key) => {
-                res.setHeader(key, value);
-              });
-
-              res.statusCode = webRes.status;
-              
-              // Stream the response body back to Node's res
-              if (webRes.body) {
-                const reader = webRes.body.getReader();
-                while (true) {
-                  const { done, value } = await reader.read();
-                  if (done) break;
-                  res.write(value);
+              if (webRes) {
+                webRes.headers.forEach((value, key) => res.setHeader(key, value));
+                res.statusCode = webRes.status;
+                if (webRes.body) {
+                  const reader = webRes.body.getReader();
+                  while (true) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+                    res.write(value);
+                  }
                 }
               }
               res.end();
@@ -50,7 +43,7 @@ export default defineConfig({
           }
           next();
         });
-      }
-    }
-  ]
+      },
+    },
+  ],
 });

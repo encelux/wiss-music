@@ -19,24 +19,35 @@ interface Track {
   artist: string;
   album: string;
   duration: number;
-  img: string;
-  src: string;
+  srcId: string;
+  imgId: string;
 }
 
 const KEY = Buffer.from('38346591', 'utf8');
-const HEADERS = {
-  'Content-Type': 'application/json; charset=utf-8',
-  'Access-Control-Allow-Origin': '*',
+const PROD_ORIGIN = 'https://wiss-music.vercel.app';
+
+const corsHeaders = (req: Request): HeadersInit => {
+  const origin = req.headers.get('origin') || '';
+  const allowed =
+    origin === PROD_ORIGIN || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)
+      ? origin
+      : PROD_ORIGIN;
+  return {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Access-Control-Allow-Origin': allowed,
+    'Access-Control-Allow-Methods': 'GET, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+    Vary: 'Origin',
+  };
 };
 
-const decrypt = (enc: string): string => {
+const decryptId = (enc: string): string => {
   if (!enc) return '';
   try {
-    const decipher = createDecipheriv('des-ecb', KEY, null);
-    return (decipher.update(enc, 'base64', 'utf8') + decipher.final('utf8'))
+    const d = createDecipheriv('des-ecb', KEY, null);
+    return (d.update(enc, 'base64', 'utf8') + d.final('utf8'))
       .trim()
-      .replace('http:', 'https:')
-      .replace(/(_\d+)?\.mp4$/, '_160.mp4');
+      .replace(/^https?:\/\/aac\.saavncdn\.com\/(.*?)_\d+\.mp4$/, '$1');
   } catch {
     return '';
   }
@@ -49,20 +60,24 @@ const mapSongs = (songs: SaavnSong[]): Track[] =>
   songs
     .map((s) => {
       const info = s.more_info ?? {};
-      const src = decrypt(info.encrypted_media_url || '');
-      if (!src) return null;
+      const srcId = decryptId(info.encrypted_media_url || '');
+      if (!srcId) return null;
       const artist =
         info.artistMap?.primary_artists?.map((a) => clean(a.name)).join(', ') ||
         clean(s.subtitle?.split(' - ')[0]) ||
         'Unknown Artist';
+      const imgId = String(s.image || '').replace(
+        /^https?:\/\/c\.saavncdn\.com\/(.*?)-\d+x\d+\.\w+$/,
+        '$1',
+      );
       return {
         id: s.id,
         title: clean(s.title),
         artist,
         album: clean(info.album),
         duration: Number(info.duration) || 0,
-        img: String(s.image || '').replace('-150x150.', '-500x500.') || '/placeholder.svg',
-        src,
+        srcId,
+        imgId,
       };
     })
     .filter((t): t is Track => t !== null);
@@ -78,8 +93,11 @@ const fetchJioSaavn = async (params: Record<string, string>) => {
 
 export default {
   async fetch(req: Request): Promise<Response> {
+    const headers = corsHeaders(req);
+    if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers });
+
     const query = new URL(req.url).searchParams.get('q')?.trim() || '';
-    if (!query) return Response.json([], { headers: HEADERS });
+    if (!query) return Response.json([], { headers });
 
     try {
       const auto = (await fetchJioSaavn({
@@ -111,11 +129,11 @@ export default {
         tracks = mapSongs(searchData.results || []);
       }
 
-      return Response.json(tracks, { headers: HEADERS });
+      return Response.json(tracks, { headers });
     } catch (e) {
       return Response.json(
         { error: e instanceof Error ? e.message : 'Internal Server Error' },
-        { status: 500, headers: HEADERS },
+        { status: 500, headers },
       );
     }
   },

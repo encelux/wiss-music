@@ -3,6 +3,7 @@ import {
   Match,
   Show,
   Switch,
+  createEffect,
   createMemo,
   createSignal,
   onSettled,
@@ -14,8 +15,8 @@ interface Track {
   artist: string;
   album: string;
   duration: number;
-  img: string;
-  src: string;
+  srcId: string;
+  imgId: string;
 }
 
 interface Playlist {
@@ -27,6 +28,7 @@ interface Playlist {
 type Tab = "queue" | "search" | "library";
 
 const API = "/api";
+const STORAGE_KEY = "wiss_playlists";
 
 const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: "queue", label: "Queue", icon: "queue_music" },
@@ -39,6 +41,30 @@ const fmt = (sec: number) => {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 };
 
+const srcUrl = (t: Track) =>
+  t.srcId.startsWith("http")
+    ? t.srcId
+    : `https://aac.saavncdn.com/${t.srcId}_160.mp4`;
+
+const imgUrl = (t?: Track) => {
+  if (!t?.imgId) return "";
+  const raw = t.imgId.startsWith("http")
+    ? t.imgId
+    : `https://c.saavncdn.com/${t.imgId}-500x500.jpg`;
+  return `https://serveproxy.com/?url=${encodeURIComponent(raw)}`;
+};
+
+const loadPlaylists = (): Playlist[] => {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return parsed;
+    }
+  } catch {}
+  return [{ id: "fav", name: "Favorites", tracks: [] }];
+};
+
 export default function App() {
   const [tab, setTab] = createSignal<Tab>("search");
   const [query, setQuery] = createSignal("");
@@ -48,9 +74,7 @@ export default function App() {
   const [error, setError] = createSignal("");
 
   const [queue, setQueue] = createSignal<Track[]>([]);
-  const [playlists, setPlaylists] = createSignal<Playlist[]>([
-    { id: "fav", name: "Favorites", tracks: [] },
-  ]);
+  const [playlists, setPlaylists] = createSignal<Playlist[]>(loadPlaylists());
   const [newListName, setNewListName] = createSignal("");
   const [openListId, setOpenListId] = createSignal<string | null>(null);
   const [pickerTrack, setPickerTrack] = createSignal<Track | null>(null);
@@ -73,6 +97,16 @@ export default function App() {
   );
   const progress = createMemo(() =>
     duration() > 0 ? Math.min(100, (time() / duration()) * 100) : 0,
+  );
+
+  createEffect(
+    () => playlists(),
+    (val) => {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(val));
+      } catch {}
+    },
+    { defer: true },
   );
 
   async function search(q = query()) {
@@ -100,7 +134,7 @@ export default function App() {
     setPlayIdx(i);
     setTime(0);
     setDuration(t.duration);
-    audio.src = t.src;
+    audio.src = srcUrl(t);
     audio.play().catch(() => {});
   }
 
@@ -174,21 +208,13 @@ export default function App() {
         }
       />
 
-      <section
-        class={["lp", { collapsed: collapsed() }]}
-        onClick={() => setCollapsed((v) => !v)}
-      >
+      <section class={["lp", { collapsed: collapsed() }]}>
         <div class="rail">
-          <Show
-            when={current()?.img}
-            fallback={
-              <div class="rail-art">
-                <span class="ms">music_note</span>
-              </div>
-            }
-          >
-            {(src) => <img class="rail-art" src={src()} alt="" />}
-          </Show>
+          <img
+            class="rail-art"
+            src={imgUrl(current()) || "/wiss.svg"}
+            alt=""
+          />
 
           <div class="meta">
             <div class="title truncate">{current()?.title || "Not playing"}</div>
@@ -229,9 +255,9 @@ export default function App() {
 
           <button
             type="button"
-            class="btn icon desktop-only rail-expand"
+            class="btn icon rail-expand"
             onClick={togglePanel}
-            aria-label="Expand sidebar"
+            aria-label="Expand player"
           >
             <span class="ms">chevron_right</span>
           </button>
@@ -250,19 +276,11 @@ export default function App() {
           </div>
 
           <div class="cover-wrap">
-
-            <Show
-              when={current()?.img}
-              fallback={
-                <div class="cover">
-                  <span class="ms" style={{ "font-size": "56px" }}>
-                    music_note
-                  </span>
-                </div>
-              }
-            >
-              {(src) => <img class="cover" src={src()} alt="" />}
-            </Show>
+            <img
+              class="cover"
+              src={imgUrl(current()) || "/wiss.svg"}
+              alt=""
+            />
           </div>
 
           <div class="p-body">
@@ -275,7 +293,7 @@ export default function App() {
               </div>
             </div>
 
-            <div class="seek" onClick={(e) => e.stopPropagation()}>
+            <div class="seek">
               <input
                 class="progress"
                 type="range"
@@ -379,7 +397,11 @@ export default function App() {
                 >
                   <Show
                     when={results().length}
-                    fallback={<div class="status">{searched() ? "No tracks found" : "Search for tracks"}</div>}
+                    fallback={
+                      <div class="status">
+                        {searched() ? "No tracks found" : "Search for tracks"}
+                      </div>
+                    }
                   >
                     <For each={results()}>
                       {(track, i) => (
@@ -394,7 +416,11 @@ export default function App() {
                             class="track-main"
                             onClick={() => playFrom(results(), i())}
                           >
-                            <img src={track.img} alt="" loading="lazy" />
+                            <img
+                              src={imgUrl(track) || "/wiss.svg"}
+                              alt=""
+                              loading="lazy"
+                            />
                             <div class="meta">
                               <div class="title truncate">{track.title}</div>
                               <div class="sub truncate">{track.artist}</div>
@@ -462,7 +488,11 @@ export default function App() {
                         class="track-main"
                         onClick={() => playFrom(queue(), i())}
                       >
-                        <img src={track.img} alt="" loading="lazy" />
+                        <img
+                          src={imgUrl(track) || "/wiss.svg"}
+                          alt=""
+                          loading="lazy"
+                        />
                         <div class="meta">
                           <div class="title truncate">{track.title}</div>
                           <div class="sub truncate">{track.artist}</div>
@@ -519,9 +549,12 @@ export default function App() {
                             class="track-main"
                             onClick={() => setOpenListId(pl.id)}
                           >
-                            <div class="rail-art">
-                              <span class="ms">queue_music</span>
-                            </div>
+                            <img
+                              class="rail-art"
+                              src={imgUrl(pl.tracks[0]) || "/wiss.svg"}
+                              alt=""
+                              loading="lazy"
+                            />
                             <div class="meta">
                               <div class="title truncate">{pl.name}</div>
                               <div class="sub">{pl.tracks.length} tracks</div>
@@ -616,7 +649,11 @@ export default function App() {
                               class="track-main"
                               onClick={() => playFrom(pl().tracks, i())}
                             >
-                              <img src={track.img} alt="" loading="lazy" />
+                              <img
+                                src={imgUrl(track) || "/wiss.svg"}
+                                alt=""
+                                loading="lazy"
+                              />
                               <div class="meta">
                                 <div class="title truncate">{track.title}</div>
                                 <div class="sub truncate">{track.artist}</div>

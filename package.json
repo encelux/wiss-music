@@ -5,7 +5,7 @@
   "description": "Tactile Music Player",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "bun --bun vite",
     "check": "tsc -b",
     "build": "vite build",
     "preview": "vite preview"

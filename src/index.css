@@ -1,24 +1,34 @@
 :root {
-    --bg: #f4f5f8;
+    --bg: #f4f4f4;
     --onBg: #ffffff;
-    --onBg2: #ebedf2;
-    --border: color-mix(in oklch, var(--text) 16%, transparent);
-    --text: #111318;
-    --text2: #5b6270;
-    --accent: #3b82f6;
-    --accent-dark: #1d4ed8;
-    --top-light: rgb(255 255 255 / 0.65);
+    --onBg2: #e6e6e6;
+    --border: rgb(0 0 0 / 0.14);
+    --text: #111111;
+    --text2: #666666;
+    --accent: #181818;
+    --accent-fg: #ffffff;
+    --pri-top: #2c2c2c;
+    --pri-bot: #111111;
+    --pri-border: #0a0a0a;
+    --top-light: rgb(255 255 255 / 0.72);
     --round: 10px;
     --rail: 4.25rem;
+    accent-color: var(--accent);
 }
 
 @media (prefers-color-scheme: dark) {
     :root {
-        --bg: #0e1014;
-        --onBg: #171a21;
-        --onBg2: #212530;
-        --text: #eef1f6;
-        --text2: #9aa3b2;
+        --bg: #0c0c0c;
+        --onBg: #151515;
+        --onBg2: #222222;
+        --border: rgb(255 255 255 / 0.15);
+        --text: #f2f2f2;
+        --text2: #999999;
+        --accent: #e8e8e8;
+        --accent-fg: #111111;
+        --pri-top: #ffffff;
+        --pri-bot: #d4d4d4;
+        --pri-border: #e5e5e5;
         --top-light: rgb(255 255 255 / 0.14);
     }
 }
@@ -103,12 +113,12 @@ body {
 }
 
 .btn.primary {
-    background: linear-gradient(180deg, #4b8ff8 0%, #2563eb 100%);
-    border-color: var(--accent-dark);
-    color: #fff;
+    background: linear-gradient(180deg, var(--pri-top) 0%, var(--pri-bot) 100%);
+    border-color: var(--pri-border);
+    color: var(--accent-fg);
     box-shadow:
-        inset 0 1px 0.5px rgb(255 255 255 / 0.35),
-        inset 0 -1.5px 0 rgb(0 0 0 / 0.25),
+        inset 0 1px 0.5px rgb(255 255 255 / 0.25),
+        inset 0 -1.5px 0 rgb(0 0 0 / 0.28),
         0 1px 2px rgb(0 0 0 / 0.2);
 }
 
@@ -338,8 +348,15 @@ body {
     overflow-y: auto;
 }
 
+.p-head {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0.75rem;
+    flex-shrink: 0;
+}
+
 .cover-wrap {
-    position: relative;
     width: 100%;
     aspect-ratio: 1;
     flex-shrink: 0;
@@ -357,13 +374,6 @@ body {
     display: grid;
     place-items: center;
     color: var(--text2);
-}
-
-.collapse-btn {
-    position: absolute;
-    top: 0.75rem;
-    right: 0.75rem;
-    z-index: 2;
 }
 
 .p-body {
@@ -419,10 +429,10 @@ body {
     width: 16px;
     height: 16px;
     border-radius: 999px;
-    border: 1px solid var(--accent-dark);
-    background: linear-gradient(180deg, #fff 0%, #dbeafe 100%);
+    border: 1px solid color-mix(in srgb, var(--text) 45%, transparent);
+    background: linear-gradient(180deg, #ffffff 0%, #d4d4d4 100%);
     box-shadow:
-        inset 0 1px 0 #fff,
+        inset 0 1px 0 #ffffff,
         0 1px 3px rgb(0 0 0 / 0.35);
     transition: transform 0.1s ease;
 }
@@ -431,10 +441,10 @@ body {
     width: 16px;
     height: 16px;
     border-radius: 999px;
-    border: 1px solid var(--accent-dark);
-    background: linear-gradient(180deg, #fff 0%, #dbeafe 100%);
+    border: 1px solid color-mix(in srgb, var(--text) 45%, transparent);
+    background: linear-gradient(180deg, #ffffff 0%, #d4d4d4 100%);
     box-shadow:
-        inset 0 1px 0 #fff,
+        inset 0 1px 0 #ffffff,
         0 1px 3px rgb(0 0 0 / 0.35);
 }
 
@@ -615,10 +625,8 @@ dialog.picker::backdrop {
             border-color 0.25s ease,
             background-color 0.25s ease;
     }
-
-    .collapse-btn {
-        left: 0.75rem;
-        right: auto;
+    .p-head {
+        justify-content: flex-start;
     }
 
     .collapse-btn .ms {

@@ -41,7 +41,8 @@ const fmt = (sec: number) => {
 
 export default function App() {
   const [tab, setTab] = createSignal<Tab>("search");
-  const [query, setQuery] = createSignal("daft punk");
+  const [query, setQuery] = createSignal("");
+  const [searched, setSearched] = createSignal(false);
   const [results, setResults] = createSignal<Track[]>([]);
   const [loading, setLoading] = createSignal(false);
   const [error, setError] = createSignal("");
@@ -79,6 +80,7 @@ export default function App() {
     if (!term) return;
     setLoading(true);
     setError("");
+    setSearched(true);
     try {
       const res = await fetch(`${API}?q=${encodeURIComponent(term)}`);
       if (!res.ok) throw new Error(await res.text());
@@ -150,7 +152,6 @@ export default function App() {
   }
 
   onSettled(() => {
-    search("daft punk");
     const mql = window.matchMedia("(max-width: 768px)");
     const onChange = (e: MediaQueryListEvent) => setCollapsed(e.matches);
     mql.addEventListener("change", onChange);
@@ -237,7 +238,7 @@ export default function App() {
         </div>
 
         <div class="player">
-          <div class="cover-wrap">
+          <div class="p-head">
             <button
               type="button"
               class="btn icon collapse-btn"
@@ -246,6 +247,9 @@ export default function App() {
             >
               <span class="ms">chevron_left</span>
             </button>
+          </div>
+
+          <div class="cover-wrap">
 
             <Show
               when={current()?.img}
@@ -354,7 +358,7 @@ export default function App() {
               <input
                 class="field"
                 type="search"
-                placeholder="Search JioSaavn tracks..."
+                placeholder="Search tracks..."
                 value={query()}
                 onInput={(e) => setQuery(e.currentTarget.value)}
               />
@@ -375,7 +379,7 @@ export default function App() {
                 >
                   <Show
                     when={results().length}
-                    fallback={<div class="status">No tracks found</div>}
+                    fallback={<div class="status">{searched() ? "No tracks found" : "Search for tracks"}</div>}
                   >
                     <For each={results()}>
                       {(track, i) => (

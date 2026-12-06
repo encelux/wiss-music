@@ -1,6 +1,6 @@
 import solid from '@solidjs/vite-plugin';
 import { defineConfig } from 'vite';
-import handler from './api/index.ts';
+import api from './api/index.ts';
 
 export default defineConfig({
   plugins: [
@@ -13,23 +13,20 @@ export default defineConfig({
             try {
               const protocol = req.headers['x-forwarded-proto'] || 'http';
               const host = req.headers.host || 'localhost';
-              const fullUrl = new URL(req.url, `${protocol}://${host}`);
-              const webReq = new Request(fullUrl.toString(), {
+              const webReq = new Request(new URL(req.url, `${protocol}://${host}`).toString(), {
                 method: req.method,
                 headers: req.headers as HeadersInit,
               });
 
-              const webRes = await handler(webReq);
-              if (webRes) {
-                webRes.headers.forEach((value, key) => res.setHeader(key, value));
-                res.statusCode = webRes.status;
-                if (webRes.body) {
-                  const reader = webRes.body.getReader();
-                  while (true) {
-                    const { done, value } = await reader.read();
-                    if (done) break;
-                    res.write(value);
-                  }
+              const webRes = await api.fetch(webReq);
+              webRes.headers.forEach((value, key) => res.setHeader(key, value));
+              res.statusCode = webRes.status;
+              if (webRes.body) {
+                const reader = webRes.body.getReader();
+                while (true) {
+                  const { done, value } = await reader.read();
+                  if (done) break;
+                  res.write(value);
                 }
               }
               res.end();
